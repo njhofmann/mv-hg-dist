@@ -1,0 +1,31 @@
+[project]
+name = "mv-hg-dist"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Reya Hofmann",email = "inatejh@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+]
+
+[tool.poetry]
+packages = [{include = "mv_hg_dist", from = "src"}]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+pyrefly = "^0.38.2"
+
+[tool.pyrefly]
+project-includes = ["**/*.py*"]
+project-excludes = [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/*venv/**/*",
+    "**/.[!/.]*/**/*",
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
